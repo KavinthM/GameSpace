@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamespace - Explore the Universe of Gaming</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <div id="background-collage"></div>
+    <div class="overlay"></div>
+
+    <div id="canvas-container"></div>
+
+    <header>
+        <div class="logo">GAMESPACE</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#">Community</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Dive Into the Unknown</h1>
+                <p>Experience the next generation of immersive gaming.</p>
+                <button id="exploreBtn" class="cta-btn">Explore Games</button>
+            </div>
+        </section>
+
+        <section id="games">
+            <h2 class="section-title">Featured Titles</h2>
+            <div id="gamesGrid" class="games-grid">
+                <!-- Games populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+
+            <div class="modal-grid">
+                <!-- Left Column: Visuals -->
+                <div class="modal-visuals">
+                    <div class="hologram-container">
+                        <img id="modal-game-img" src="" alt="Game Art" class="hologram-img">
+                        <div class="scanline"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Form -->
+                <div class="modal-form">
+                    <h2 id="modal-game-title">Game Title</h2>
+                    <p id="modal-game-price">$0.00</p>
+
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label>Card Holder</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="0000 0000 0000 0000" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="pay-btn">Confirm Payment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+    <script src="GAMESPACE.js"></script>
+</body>
+
+</html>

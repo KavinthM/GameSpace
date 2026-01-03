@@ -1,0 +1,536 @@
+:root {
+    --primary: #00E676;
+    /* Vibrant Gaming Green */
+    --secondary: #2979FF;
+    /* Electric Blue */
+    --dark-bg: #0f0f13;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Orbitron', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    overflow-y: scroll;
+    /* Allow scrolling but hide horizontal */
+}
+
+/* Background Collage */
+#background-collage {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: -3;
+    /* Behind everything */
+    background: #000;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    transform: rotate(-10deg) scale(0.9);
+    opacity: 0.8;
+    /* Increased opacity for brightness */
+    overflow: hidden;
+    animation: scrollBackground 40s linear infinite;
+    /* Faster animation */
+}
+
+@keyframes scrollBackground {
+    0% {
+        transform: rotate(-10deg) scale(0.9) translateY(0);
+    }
+
+    100% {
+        transform: rotate(-10deg) scale(0.9) translateY(-10%);
+        /* Move slightly */
+    }
+}
+
+.collage-item {
+    width: 100%;
+    height: 300px;
+    /* Vertical Aspect Ratio */
+    object-fit: cover;
+    border-radius: 8px;
+    opacity: 1;
+    /* Fully opaque */
+    transition: transform 0.3s;
+    filter: brightness(0.9);
+    /* Almost full brightness */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    /* Shadow for depth */
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    /* Above collage, below particles */
+    background: radial-gradient(circle at center, rgba(15, 15, 19, 0.4) 0%, rgba(15, 15, 19, 0.95) 80%);
+    pointer-events: none;
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Above overlay and collage */
+    opacity: 1;
+    /* Fully visible particles */
+    pointer-events: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding-top: 60px;
+    /* Offset for header */
+}
+
+.hero-content {
+    background: transparent;
+    padding: 20px;
+    /* Removed border and backdrop-filter */
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    /* Slightly larger */
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(0, 230, 118, 0.8), 2px 2px 5px #000;
+    /* Green Shadow */
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    color: #fff;
+    /* Brighter white */
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    /* Shadow for readability */
+}
+
+.cta-btn {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.4);
+}
+
+/* Games Section */
+#games {
+    padding: 100px 50px;
+    min-height: 100vh;
+    background: transparent;
+    /* Show global background */
+    position: relative;
+    z-index: 1;
+    /* Lower z-index but keep above background */
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.game-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+    transition: transform 0.4s, border-color 0.4s;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.game-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #2d2d3a;
+}
+
+.game-info {
+    padding: 20px;
+}
+
+.game-title {
+    font-family: var(--font-heading);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.game-price {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.buy-btn-small {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--text-main);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.buy-btn-small:hover {
+    background: var(--primary);
+}
+
+/* Modal - Cyber HUD Design */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: rgba(10, 12, 16, 0.95);
+    padding: 0;
+    /* Remove padding to handle grid */
+    width: 95%;
+    /* Wider for split layout */
+    max-width: 900px;
+    height: 500px;
+    position: relative;
+    display: flex;
+    /* Flex layout for side-by-side */
+    border: none;
+
+    /* Advanced Cyber Clip Path */
+    clip-path: polygon(40px 0, 100% 0,
+            100% calc(100% - 40px), calc(100% - 40px) 100%,
+            0 100%, 0 40px);
+
+    /* Neon Border Trick */
+    background-image:
+        linear-gradient(45deg, var(--primary), transparent 20%),
+        linear-gradient(225deg, var(--secondary), transparent 20%);
+
+    box-shadow: 0 0 100px rgba(0, 230, 118, 0.15);
+    animation: modalGlitchEntry 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Modal Internal Layout */
+.modal-grid {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Left Side: Visuals */
+.modal-visuals {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(41, 121, 255, 0.1), transparent 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Right Side: Form */
+.modal-form {
+    flex: 1;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hologram Container */
+.hologram-container {
+    width: 80%;
+    height: 60%;
+    position: relative;
+    border: 1px solid rgba(41, 121, 255, 0.3);
+    box-shadow: 0 0 20px rgba(41, 121, 255, 0.2), inset 0 0 20px rgba(41, 121, 255, 0.2);
+    overflow: hidden;
+    transform: perspective(1000px) rotateY(10deg);
+}
+
+.hologram-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    filter: sepia(1) hue-rotate(180deg) saturate(2);
+    /* Blue holographic tint */
+    mix-blend-mode: screen;
+}
+
+/* Animated Scanline */
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: rgba(41, 121, 255, 0.5);
+    box-shadow: 0 0 10px rgba(41, 121, 255, 0.8);
+    animation: scan 3s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes scan {
+    0% {
+        top: -10%;
+    }
+
+    100% {
+        top: 110%;
+    }
+}
+
+/* Entry Animation */
+@keyframes modalGlitchEntry {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) skew(10deg);
+        filter: blur(10px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.02) skew(-5deg);
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) skew(0);
+        filter: blur(0);
+    }
+}
+
+
+/* Inner container to hold content away from the gradient "borders" */
+.modal-content::before {
+    content: '';
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: #0f0f13;
+    z-index: -1;
+    clip-path: polygon(20px 0, 100% 0,
+            100% calc(100% - 20px), calc(100% - 20px) 100%,
+            0 100%, 0 20px);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--secondary);
+    transition: all 0.3s;
+    text-shadow: 0 0 5px var(--secondary);
+}
+
+.close-modal:hover {
+    color: var(--primary);
+    transform: rotate(90deg);
+}
+
+#modal-game-title {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+#modal-game-price {
+    font-family: var(--font-heading);
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-align: right;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #333;
+    color: white;
+    font-family: 'Courier New', monospace;
+    /* Tech font */
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-bottom-color: var(--primary);
+    box-shadow: 0 10px 10px -10px var(--primary);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.pay-btn:hover {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 30px var(--primary);
+}
+
+.hidden {
+    display: none;
+}
